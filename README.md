@@ -1,87 +1,82 @@
-# SUD — Youth Substance-Use Literacy & Stigma Reduction
+# SUD — Brain Data Capstone
 
-청소년의 물질사용장애(SUD) 이해와 낙인 감소를 위한 장기 Capstone Project.
+**English (default)** | [한국어](README.ko.md)
 
-**상태: 기획 단계 | 운영안 v0.1 | 2026-12-21**
+Research plan v0.2 · 2026-12-21 · Planning only: no dataset download, model training or experimental results yet.
 
-기존 영문 addiction 발표 초안을 출발점으로, 근거 검토 → 교육자료 제작 → 파일럿 → 개선·평가 → 최종 공유로 발전시킨다. 교육 시행, 활동 시간, 참여자 수, 전문가 검토 완료 및 효과는 아직 확인되지 않았다.
+## Research question
 
-## 핵심 질문과 범위
+**How do split design, signal representation and channel selection affect alcohol-related EEG classification on unseen participants?**
 
-근거를 검토한 짧은 교육자료와 시나리오 활동이 청소년의 SUD 지식, 낙인 관련 인식, 도움 요청 경로 이해에 어떤 변화를 보이는가?
+Working title: *Beyond Accuracy: Evaluating Generalization in Alcohol-Related EEG Classification*.
 
-대상 학년·언어·일정은 학교 협의 후 확정한다. 앱이나 ML/DL 개발은 필수 산출물이 아니다. 진단·치료·개인별 위험 예측은 범위에서 제외한다.
+Build a reproducible public-data study, compare transparent ML with one compact DL model, then explain findings through a bilingual research explorer. Education becomes an output of research.
 
-## 24주 진행안
+## Dataset shortlist
 
-착수 기준 제안이며 확정 일정이나 수행 실적이 아니다.
-
-| 단계 | 기간 | 할 일 | 완료 기준 |
+| Priority | Dataset | Why consider it | Selection gate |
 | --- | --- | --- | --- |
-| 질문과 근거 | 1–3주 | 선택 동기, 대상 정의, 핵심 주장 10–15개 대조 | 질문 1개, 범위, 근거표, 교사 검토 |
-| 교육 설계 | 4–7주 | 15–20분 교육안, 슬라이드, 한 장 안내서, 지식 문항 5–8개 | 문항별 목표·정답 근거, 내용 검토, 학교 운영 승인 |
-| 파일럿 | 8–10주 | 학교가 허용한 소규모 교육으로 이해도·진행시간 확인 | 실제 인원·진행 기록·집계 피드백·수정 목록 |
-| 개선과 시행 | 11–16주 | v2 제작, 승인된 교육·사전사후 평가, 가능하면 2–4주 뒤 유지 확인 | 버전별 자료, 실제 응답·결측 수, 시행 조건 |
-| 분석 | 17–21주 | 문항별 정답률과 인식 응답 분포 비교 | 분모·변화량·한계가 명시된 결과 |
-| 공유와 인계 | 22–24주 | 최종 보고서, 영문 초록, 교육 키트 v3, 발표 | 재사용 안내, 기여·시간·결과의 증빙 |
+| Start | [UCI EEG Database](https://archive.ics.uci.edu/dataset/121/eeg+database) | Alcohol-related EEG; 122 participants, 64 electrodes, 256 Hz; CC BY 4.0 | Verify actual usable subjects, conditions and error trials; provided large-set train/test reuse participants |
+| Extension | [OpenNeuro ds005907](https://openneuro.org/datasets/ds005907), [canonical README](https://github.com/OpenNeuroDatasets/ds005907) | 53 community participants; alcohol/beverage cues and a three-armed-bandit task | Inspect event dictionary, alcohol variables, group definitions, license and file access; hazardous drinking is not a clinical SUD diagnosis |
+| Advanced alternative | [SUDMEX CONN / ds003346](https://openneuro.org/datasets/ds003346), [dataset paper](https://www.nature.com/articles/s41597-022-01251-3), [author repository](https://github.com/neuropsytox/SUDMEX_CONN) | Paper reports 74 CUD participants and 64 controls; structural, diffusion and resting-state MRI plus clinical/cognitive data | Higher preprocessing burden; verify release, QC exclusions, confounds and data license separately from code license |
 
-## 최종 산출물
+### Kaggle access candidates
 
-- 출처가 연결된 근거표와 내용 검토 기록
-- 교육 슬라이드, 진행안, 참여자용 한 장 안내서
-- 비민감 교육 평가 문항과 충분히 집계된 결과
-- 버전별 수정 이력, 최종 보고서, 영문 초록
-- 실제 활동 시간·본인 기여·피드백·성찰 기록
+- [EEG-Alcohol](https://www.kaggle.com/datasets/nnair25/Alcoholics)
+- [CSV version](https://www.kaggle.com/datasets/yahamid/eeg-alcohol-normal-combined)
+- [Spectrogram images](https://www.kaggle.com/datasets/sayeemmohammed/eeg-spectrogram-images)
 
-## 기존 원고의 검증 과제
+These pages exist; file inventories, licenses and participant mapping were not verified in this review. Prefer original UCI files. A mirror is usable only if subject IDs and transformation provenance survive. Mirrors of the same cohort are not external validation data.
 
-1. 출처 없는 통계는 원자료, 발표연도, 조사연도, 대상과 분모부터 확인한다. 기존 숫자를 검증된 사실로 재사용하지 않는다.
-2. SUD와 addiction, 의존·내성·금단을 정의와 중증도 맥락에 맞춰 구별한다.
-3. 소셜미디어·음식 습관을 SUD나 게임·도박 관련 장애와 동일한 진단 범주로 묶지 않는다.
-4. 도파민·뇌 발달·물질 간 이동·정신건강 인과관계의 단정을 직접 근거와 대조한다. vape의 fentanyl 및 재활·처벌 비교도 별도 검증한다.
-5. 12단계 모임을 유일한 회복 경로로 제시하지 않는다. 의료·심리사회적 치료와 상호지원의 역할을 구별한다.
-6. person-first language와 이미지 원출처·이용조건을 확인한다.
+### Roboflow assessment
 
-### 근거표 양식
+The reviewed [Drug Addiction project](https://universe.roboflow.com/new-srfiv/drug-addiction) contains 80 images with face-feature labels, not brain signals or established SUD outcomes. Exclude it. No suitable brain-SUD dataset was verified on Roboflow in this search.
 
-| 주장 ID | 원문 | 출처·발행일·확인일 | 대상·설계 | 뒷받침 범위·제한 | 수정 문장 | 검토 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 작성 시 입력 | | | | | | 미검토 |
+## First experiment
 
-## 교육과 평가 운영 조건
+Start with UCI only and one task condition. Use subject IDs solely for grouping; remove label-encoding IDs and filenames from predictors.
 
-개인 약물사용, 진단, 트라우마, 가족 이력을 묻거나 공개 고백을 유도하지 않는다. 평가는 지식, 가상 상황, 도움 경로 이해에 한정한다. 참여·동의·보호자 안내·자료 보관·공개 범위는 수집 전에 학교 담당자와 정한다. 연구·대회·출판으로 확장하면 관련 심의 요건을 먼저 확인한다. 학생이 상담·진단·치료를 제공하지 않으며 도움 요청은 학교의 기존 보건·상담 절차로 연결한다.
+1. Build a versioned manifest: subject, trial, condition, label, quality status and exclusion reason. Count subjects, trials and derived windows separately.
+2. Inspect epoch timing and length before choosing features. One-second recordings limit frequency resolution. Predeclare a small set of justified band-power/ERP summaries.
+3. Establish majority-class and standardized logistic-regression baselines using grouped validation.
+4. Compare one compact 1D CNN or EEG-oriented model. Spectrogram CNN is optional after validating subject provenance and time-frequency settings.
+5. Compare participant-level versus trial-level splitting, full versus predeclared reduced channels, and ML versus DL. Do not pre-judge the outcome.
 
-**공개 금지:** 이름·이메일·개인별 원응답·동의서·상담 기록·식별 가능한 작은 집계. 공개 리포에는 교육자료와 공개 가능한 집계 결과만 저장한다.
+## Evaluation rules
 
-## 성과를 기록하는 기준
+Freeze an untouched participant test group before tuning. Use grouped inner validation, keeping all trials, windows and augmentations of one person together. Fit scaling, selection, resampling and learned preprocessing only on training folds.
 
-실제 참석 수와 응답 수를 구분하고 문항별 분모와 결측을 표시한다. 익명 비연결 응답은 개인별 향상으로 해석하지 않는다. 자체 제작 인식 문항은 검증 척도가 아닌 탐색적 피드백으로 표기한다. 작은 표본, 자기선택, 비교집단 부재 등의 한계를 밝힌다. 단기 지식 변화로 중독 예방·치료·행동 변화나 인과효과를 입증했다고 쓰지 않는다.
+Report balanced accuracy, macro-F1, ROC-AUC where defined, confusion matrix, sensitivity/specificity, exclusions and group counts. Predeclare trial-to-subject aggregation and report participant-level metrics. Resample participants for uncertainty estimates. Match eligible cohorts and tuning budgets across models.
 
-EC 기록은 지속성, 근거 판단, 본인의 교육 설계, 피드백에 따른 개선과 실제 리더십을 보여준다. 역할명·활동 시간·도달 인원·성과는 증빙이 생긴 뒤 기록한다.
+Trial-random splitting is a labeled within-cohort comparison, not a claim about new people. Check demographic, task and recording-quality confounds when metadata permit. Case-control labels do not establish causation, future addiction, relapse or validity in adolescents.
 
-### 주간 활동 기록 양식
+## 24-week proposal
 
-- 날짜 / 실제 투입 시간:
-- 본인 역할과 수행 내용:
-- 결과물 링크 또는 커밋:
-- 받은 피드백과 바꾼 점:
-- 새롭게 이해한 점과 남은 질문:
-- 다음 주 실행:
+| Weeks | Work | Deliverable |
+| --- | --- | --- |
+| 1–2 | Small sample, parsing and license/provenance audit | Data card and feasible question |
+| 3–5 | QC, EDA, exclusions and frozen subject splits | Manifest and preprocessing specification |
+| 6–9 | Reproducible classical baseline | Notebook, metrics and error review |
+| 10–13 | One compact DL model and planned comparisons | Configuration and training logs |
+| 14–17 | Channel/representation comparisons and uncertainty | Figures and limitations memo |
+| 18–21 | Bilingual research explorer using precomputed examples | Cohort, signal, split and error views |
+| 22–24 | Report, English abstract, presentation and handover | Reproducibility package and contribution log |
 
-## 첫 2주
+Advance after each deliverable works. Reject mirrors lacking usable subject mapping. Narrow or change the question before scaling computation when data cannot support it.
 
-- 주제 선택 동기 1쪽과 기존 자료에서 직접 조사·작성한 부분을 기록한다.
-- 핵심 주장 10개를 근거표에 옮기고 우선 5개의 출처를 직접 읽어 수정한다.
-- 지도교사와 대상 학년, 언어, 주간 시간, 검토 담당자, 첫 교육 가능 시기를 정한다.
+## Service, evidence and data management
 
-## 근거 출발점
+The proposed service is a research dashboard with English default and Korean selection. Define an audience and task before usability testing. Do not offer individual diagnosis or upload classmates' health records.
 
-- [CDC — Understanding Addiction to Support Recovery](https://www.cdc.gov/stop-overdose/stigma-reduction/understanding-addiction.html): SUD 정의, 낙인 없는 설명, 치료 경로 검토.
-- [WHO — Gaming disorder](https://www.who.int/news-room/questions-and-answers/item/addictive-behaviours-gaming-disorder): 행동 빈도와 장애의 구별, 기능 손상과 진단 맥락 검토.
+Record actual hours, decisions, code contributions, failed experiments, feedback and revisions. Admissions claims must follow evidence; do not invent novelty, reach or clinical benefit.
 
-이 두 자료가 기존 원고 전체를 검증한 것은 아니다. 원본 원고와 이미지는 기존 Google 문서에 보존한다. 비공개 문서 링크와 민감한 원자료는 공개 리포에 복제하지 않는다.
+Add data cards, notebooks, code and reports when work exists. Keep raw/derived brain data outside Git unless redistribution is explicitly justified. Save source URLs, versions, checksums, manifests, seeds, configurations, runtimes and package versions. Do not publish private planning-document URLs or personal records.
 
-## 변경 기록
+## Language and update policy
 
-- 2026-12-21: 장기 CP 운영안 v0.1 수립 및 리포 초기화. 이후 실제 시행과 결과를 누적한다.
+README.md is English by default; README.ko.md provides the matching Korean version. Both must expose language links and consistent research status. Future interfaces use English default with a Korean switch. Google Docs uses English and 한국어 tabs; Legacy preserves the original presentation.
+
+## Change log
+
+- 2026-12-21 v0.2: shifted from education-first planning to a dataset-based CP; added candidate sources, evaluation design and bilingual documentation.
+- 2026-12-21 v0.1: initial education plan, retained in Git history and the planning document.
